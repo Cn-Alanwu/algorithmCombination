@@ -1,0 +1,31 @@
+【中文】
+算法连招：Dijkstra + 堆优化 + 路径还原 + 次短路
+包含算法：Dijkstra（优先队列堆优化） + 前驱数组路径还原 + 次短路算法
+核心用途：求非负权有向/无向图的单源最短路、还原具体路径、计算严格次短路长度。
+使用示例：
+```cpp
+#include "dijkstra_heap.h"
+using namespace algo_combo;
+vector<vector<pair<int,long long>>> adj = {{{1,1},{2,4}},{{2,2}},{{}}};
+auto [dist, prev] = dijkstra(3, adj, 0);         // 最短距离 + 前驱
+auto path = getPath(prev, 2);                     // [0,1,2]
+long long snd = secondShortest(3, adj, 0, 2);      // 次短路
+```
+复杂度：Dijkstra O((V+E) log V)；路径还原 O(V)；次短路 O((V+E) log V)。
+注意：仅适用于非负边权；次短路要求严格大于最短路；dist 中不可达节点为 LLONG_MAX。
+
+【English】
+Algorithm Combo: Dijkstra + Heap Optimization + Path Reconstruction + Second Shortest Path
+Includes: Dijkstra (priority queue) + Predecessor-based path reconstruction + Second shortest path
+Core Usage: Single-source shortest paths on non-negative weighted graphs, reconstruct the actual path, compute strictly second shortest path distance.
+Example:
+```cpp
+#include "dijkstra_heap.h"
+using namespace algo_combo;
+vector<vector<pair<int,long long>>> adj = {{{1,1},{2,4}},{{2,2}},{{}}};
+auto [dist, prev] = dijkstra(3, adj, 0);         // shortest distances + predecessors
+auto path = getPath(prev, 2);                     // [0,1,2]
+long long snd = secondShortest(3, adj, 0, 2);      // second shortest
+```
+Complexity: Dijkstra O((V+E) log V); path O(V); second shortest O((V+E) log V).
+Notes: Only for non-negative edge weights; second shortest must be strictly greater than shortest; unreachable nodes have dist = LLONG_MAX.

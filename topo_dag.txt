@@ -1,0 +1,33 @@
+【中文】
+算法连招：拓扑排序(Kahn) + DAG最长/短路径 + DAG判环
+包含算法：Kahn拓扑排序 + DAG最长路 + 环检测
+核心用途：对有向无环图(DAG)进行拓扑排序、计算节点权值最长路径、判断图中是否存在环。
+使用示例：
+```cpp
+#include "topo_dag.h"
+using namespace algo_combo;
+vector<vector<int>> adj = {{1,2},{3},{3},{}};
+auto order = topoSort(4, adj);               // [0,1,2,3]
+bool cyc = hasCycle(4, adj);                  // false
+vector<int> w = {2,3,1,4};
+auto dist = dagLongestPath(4, adj, w);        // DAG最长路
+```
+复杂度：拓扑排序 O(V+E)，最长路 O(V+E)，判环 O(V+E)。
+注意：节点编号从 0 开始；最长路使用节点权值而非边权；若有环则 topoSort 返回空。
+
+【English】
+Algorithm Combo: Topological Sort (Kahn) + DAG Longest/Shortest Path + Cycle Detection
+Includes: Kahn topological sort + DAG longest path + Cycle detection
+Core Usage: Topologically sort a DAG, compute node-weighted longest path, detect cycles in directed graphs.
+Example:
+```cpp
+#include "topo_dag.h"
+using namespace algo_combo;
+vector<vector<int>> adj = {{1,2},{3},{3},{}};
+auto order = topoSort(4, adj);               // [0,1,2,3]
+bool cyc = hasCycle(4, adj);                  // false
+vector<int> w = {2,3,1,4};
+auto dist = dagLongestPath(4, adj, w);        // DAG longest path
+```
+Complexity: Topo sort O(V+E), longest path O(V+E), cycle detection O(V+E).
+Notes: Nodes are 0-indexed; longest path uses node weights, not edge weights; topoSort returns empty if a cycle exists.

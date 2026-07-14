@@ -1,0 +1,31 @@
+【中文】
+算法连招：DP + 背包全家桶（01背包、完全背包、多重背包、分组背包）
+包含算法：01背包 + 完全背包 + 多重背包（二进制拆分优化） + 分组背包
+核心用途：在容量限制下选择物品最大化价值，覆盖所有经典背包变体。
+使用示例：
+```cpp
+#include "dp_knapsack.h"
+using namespace algo_combo;
+int ans1 = knapsack01(10, {2,3,4}, {3,4,5});           // 01背包
+int ans2 = knapsackComplete(10, {2,3,4}, {3,4,5});      // 完全背包
+int ans3 = knapsackMultiple(10, {2,3,4}, {3,4,5}, {2,1,3}); // 多重背包
+int ans4 = knapsackGroup(10, {{2,3},{4,5}}, {{3,4},{5,6}}); // 分组背包
+```
+复杂度：01背包 O(nW)，完全背包 O(nW)，多重背包（二进制拆分）O(W Σlog(counts))，分组背包 O(gW·k)。
+注意：所有函数返回容量 W 下的最大价值；多重背包使用二进制拆分优化避免 O(nW·count) 的朴素复杂度。
+
+【English】
+Algorithm Combo: DP + Knapsack Family (01, Complete, Multiple, Group)
+Includes: 01 knapsack + Complete knapsack + Multiple knapsack (binary splitting) + Group knapsack
+Core Usage: Select items under capacity constraint to maximize total value, covering all classic knapsack variants.
+Example:
+```cpp
+#include "dp_knapsack.h"
+using namespace algo_combo;
+int ans1 = knapsack01(10, {2,3,4}, {3,4,5});           // 01 knapsack
+int ans2 = knapsackComplete(10, {2,3,4}, {3,4,5});      // complete knapsack
+int ans3 = knapsackMultiple(10, {2,3,4}, {3,4,5}, {2,1,3}); // multiple knapsack
+int ans4 = knapsackGroup(10, {{2,3},{4,5}}, {{3,4},{5,6}}); // group knapsack
+```
+Complexity: 01 O(nW), Complete O(nW), Multiple (binary split) O(W Σlog(counts)), Group O(gW·k).
+Notes: All functions return max value under capacity W; multiple knapsack uses binary splitting to avoid naive O(nW·count).

@@ -1,0 +1,35 @@
+【中文】
+算法连招：树状数组(Fenwick) + 离散化 + 逆序对计数
+包含算法：Fenwick树状数组 + 离散化工具 + 逆序对计数
+核心用途：高效维护前缀和与单点更新、将稀疏值域映射到稠密排名、统计数组中的逆序对（归并排序替代方案）。
+使用示例：
+```cpp
+#include "fenwick_discrete.h"
+using namespace algo_combo;
+FenwickTree ft(100);
+ft.add(1, 5);                       // 位置1加5
+long long s = ft.rangeSum(1, 10);   // [1,10] 区间和
+
+auto d = discretize<int>({100, 5, 200, 5});  // [1,0,2,0]
+long long inv = countInversions({3,1,2});     // 2
+```
+复杂度：Fenwick 操作 O(log n)；离散化 O(n log n)；逆序对 O(n log n)。
+注意：Fenwick 使用 1-indexed；离散化去重后排名从 0 开始；逆序对统计从右到左扫描。
+
+【English】
+Algorithm Combo: Fenwick Tree + Discretization + Inversion Count
+Includes: Fenwick tree (BIT) + Discretization utility + Inversion counting
+Core Usage: Efficient prefix sum with point updates, map sparse value ranges to dense ranks, count inversions in an array (alternative to merge sort).
+Example:
+```cpp
+#include "fenwick_discrete.h"
+using namespace algo_combo;
+FenwickTree ft(100);
+ft.add(1, 5);                       // add 5 at pos 1
+long long s = ft.rangeSum(1, 10);   // range sum [1,10]
+
+auto d = discretize<int>({100, 5, 200, 5});  // [1,0,2,0]
+long long inv = countInversions({3,1,2});     // 2
+```
+Complexity: Fenwick O(log n); discretization O(n log n); inversions O(n log n).
+Notes: Fenwick is 1-indexed; discretization ranks start from 0 after dedup; inversions are counted scanning right to left.

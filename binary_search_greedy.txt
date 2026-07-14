@@ -1,0 +1,36 @@
+【中文】
+算法连招：二分答案 + 贪心验证
+包含算法：二分答案 + 贪心验证（最大化最小值 / 最小化最大值模板）
+核心用途：在单调性场景下，二分枚举答案并用贪心（或其他策略）O(n) 验证可行性，典型如"分配工作最小化最大工作量"、"分割数组最大化最小值"。
+使用示例：
+```cpp
+#include "binary_search_greedy.h"
+using namespace algo_combo;
+// 最大化最小值：找到最大的 x 使得可以进行某种划分
+auto checkMax = [&](long long x) { /* 贪心验证 */ return true; };
+long long ans1 = binarySearchMaxMin(0LL, 100000LL, checkMax);
+
+// 最小化最大值：找到最小的 x 使得可以满足约束
+auto checkMin = [&](long long x) { /* 贪心验证 */ return true; };
+long long ans2 = binarySearchMinMax(0LL, 100000LL, checkMin);
+```
+复杂度：O(log(range) × T_check)，T_check 通常为 O(n)。
+注意：check 函数必须单调（满足条件后，更大/更小的值也满足）；lo/hi 需正确设置边界。
+
+【English】
+Algorithm Combo: Binary Search on Answer + Greedy Verification
+Includes: Binary search on answer + Greedy check (maximize minimum / minimize maximum templates)
+Core Usage: In monotonic scenarios, binary search the answer and verify with a greedy O(n) check function. Typical problems: "minimize max workload", "maximize minimum subarray sum after splitting".
+Example:
+```cpp
+#include "binary_search_greedy.h"
+using namespace algo_combo;
+// Maximize minimum
+auto checkMax = [&](long long x) { /* greedy check */ return true; };
+long long ans1 = binarySearchMaxMin(0LL, 100000LL, checkMax);
+// Minimize maximum
+auto checkMin = [&](long long x) { /* greedy check */ return true; };
+long long ans2 = binarySearchMinMax(0LL, 100000LL, checkMin);
+```
+Complexity: O(log(range) × T_check), T_check is usually O(n).
+Notes: The check function must be monotonic; set lo/hi boundaries correctly.

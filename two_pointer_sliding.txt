@@ -1,0 +1,29 @@
+【中文】
+算法连招：双指针 + 滑动窗口（含单调队列）
+包含算法：最长无重复子串 + 最小覆盖子串 + 定长窗口最大值（deque单调队列）
+核心用途：解决字符串/数组中与"子串/子数组"相关的优化问题，避免 O(n²) 暴力。
+使用示例：
+```cpp
+#include "two_pointer_sliding.h"
+using namespace algo_combo;
+int len = lengthOfLongestSubstring("abcabcbb");     // 3
+string win = minWindow("ADOBECODEBANC", "ABC");     // "BANC"
+auto maxs = slidingMax({1,3,-1,-3,5,3,6,7}, 3);     // {3,3,5,5,6,7}
+```
+复杂度：最长无重复 O(n)；最小覆盖 O(n)；滑动窗口最大值 O(n)。所有均为线性时间。
+注意：minWindow 返回空串表示无解；slidingMax 的 k 为窗口大小；所有函数基于滑动窗口+双指针。
+
+【English】
+Algorithm Combo: Two Pointers + Sliding Window (with Monotonic Deque)
+Includes: Longest substring without repeating chars + Minimum window substring + Sliding window maximum (deque)
+Core Usage: Solve substring/subarray optimization problems efficiently, avoiding O(n²) brute force.
+Example:
+```cpp
+#include "two_pointer_sliding.h"
+using namespace algo_combo;
+int len = lengthOfLongestSubstring("abcabcbb");     // 3
+string win = minWindow("ADOBECODEBANC", "ABC");     // "BANC"
+auto maxs = slidingMax({1,3,-1,-3,5,3,6,7}, 3);     // {3,3,5,5,6,7}
+```
+Complexity: All O(n) linear time.
+Notes: minWindow returns empty string if no solution; slidingMax k is the window size; all functions use sliding window + two-pointer technique.

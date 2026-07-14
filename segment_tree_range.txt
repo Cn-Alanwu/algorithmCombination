@@ -1,0 +1,39 @@
+【中文】
+算法连招：线段树 + 区间更新/查询（懒标记）
+包含算法：线段树 + 懒标记 + 区间加 + 区间乘 + 区间求和 + 区间最值
+核心用途：维护一个数组，支持区间加法、区间乘法、区间求和、区间最大值、区间最小值的 O(log n) 操作。
+使用示例：
+```cpp
+#include "segment_tree_range.h"
+using namespace algo_combo;
+vector<long long> arr = {0, 1, 2, 3, 4, 5}; // 1-indexed
+SegTree<long long> seg(5, true);
+seg.build(arr, true);
+seg.rangeAdd(1, 3, 2);          // [1,3] 都加 2
+seg.rangeMul(2, 4, 3);          // [2,4] 都乘 3
+auto s = seg.rangeSum(1, 5);    // 区间和
+auto mx = seg.rangeMax(1, 5);   // 区间最大值
+auto mn = seg.rangeMin(1, 5);   // 区间最小值
+```
+复杂度：所有操作 O(log n)；空间 O(4n)。
+注意：使用 1-indexed 数组；懒标记同时维护加法和乘法标记，乘法优先级高于加法。
+
+【English】
+Algorithm Combo: Segment Tree + Range Update/Query (Lazy Propagation)
+Includes: Segment tree + Lazy tags + Range add + Range multiply + Range sum + Range max/min
+Core Usage: Maintain an array supporting O(log n) range addition, range multiplication, range sum, range max, and range min queries.
+Example:
+```cpp
+#include "segment_tree_range.h"
+using namespace algo_combo;
+vector<long long> arr = {0, 1, 2, 3, 4, 5}; // 1-indexed
+SegTree<long long> seg(5, true);
+seg.build(arr, true);
+seg.rangeAdd(1, 3, 2);          // [1,3] += 2
+seg.rangeMul(2, 4, 3);          // [2,4] *= 3
+auto s = seg.rangeSum(1, 5);    // range sum
+auto mx = seg.rangeMax(1, 5);   // range max
+auto mn = seg.rangeMin(1, 5);   // range min
+```
+Complexity: All operations O(log n); space O(4n).
+Notes: Uses 1-indexed arrays; lazy tags maintain both addition and multiplication, with multiplication taking priority over addition.

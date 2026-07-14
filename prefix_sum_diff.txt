@@ -1,0 +1,43 @@
+【中文】
+算法连招：前缀和 + 差分数组（一维/二维）
+包含算法：一维前缀和 + 二维前缀和 + 差分数组（区间修改后还原）
+核心用途：O(1) 查询任意区间和、快速进行多次区间加减操作后还原最终数组。
+使用示例：
+```cpp
+#include "prefix_sum_diff.h"
+using namespace algo_combo;
+PrefixSum1D ps1d({1,2,3,4,5});
+auto s = ps1d.query(1, 3);          // 2+3+4 = 9
+
+PrefixSum2D ps2d({{1,2},{3,4}});
+auto s2 = ps2d.query(0,0,1,1);      // 1+2+3+4 = 10
+
+DiffArray1D diff(5);
+diff.rangeAdd(1, 3, 5);             // [1,3] 都加 5
+diff.rangeAdd(0, 2, -2);            // [0,2] 都减 2
+auto arr = diff.restore();          // 还原最终数组
+```
+复杂度：前缀和查询 O(1)，构建 O(n)/O(mn)；差分 rangeAdd O(1)，还原 O(n)。
+注意：所有索引为 0-indexed 闭区间；二维前缀和公式注意行列不要混淆。
+
+【English】
+Algorithm Combo: Prefix Sum + Difference Array (1D/2D)
+Includes: 1D prefix sum + 2D prefix sum + Difference array (range add + restore)
+Core Usage: O(1) query for arbitrary range sums; efficiently apply multiple range additions/subtractions and restore the final array.
+Example:
+```cpp
+#include "prefix_sum_diff.h"
+using namespace algo_combo;
+PrefixSum1D ps1d({1,2,3,4,5});
+auto s = ps1d.query(1, 3);          // 2+3+4 = 9
+
+PrefixSum2D ps2d({{1,2},{3,4}});
+auto s2 = ps2d.query(0,0,1,1);      // 1+2+3+4 = 10
+
+DiffArray1D diff(5);
+diff.rangeAdd(1, 3, 5);             // [1,3] += 5
+diff.rangeAdd(0, 2, -2);            // [0,2] -= 2
+auto arr = diff.restore();          // restore final array
+```
+Complexity: Prefix sum query O(1), build O(n)/O(mn); diff rangeAdd O(1), restore O(n).
+Notes: All indices are 0-indexed closed intervals; for 2D, ensure row/col are not mixed up in formulas.

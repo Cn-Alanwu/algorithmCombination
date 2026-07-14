@@ -1,0 +1,41 @@
+【中文】
+算法连招：Trie + AC自动机（多模式匹配）
+包含算法：Trie前缀树（插入/查询/前缀查询） + AC自动机（构建fail指针+多模式匹配）
+核心用途：高效字符串前缀查询、词典匹配；AC自动机支持一次扫描文本同时匹配多个模式串。
+使用示例：
+```cpp
+#include "trie_ac_automaton.h"
+using namespace algo_combo;
+Trie trie;
+trie.insert("hello");
+bool b1 = trie.search("hello");     // true
+bool b2 = trie.startsWith("hel");   // true
+
+ACAutomaton ac;
+ac.insert("he"); ac.insert("she"); ac.insert("his");
+ac.build();
+int matches = ac.query("ushers");   // 匹配次数
+```
+复杂度：Trie 插入/查询 O(L)，L为字符串长度；AC自动机构建 O(ΣL)，查询 O(|text|)。
+注意：AC自动机 query 返回的是所有模式串出现次数之和（含重叠匹配）；Trie 节点使用 unordered_map。
+
+【English】
+Algorithm Combo: Trie + Aho-Corasick Automaton (Multi-pattern Matching)
+Includes: Trie (insert/search/prefix) + AC automaton (build fail links + multi-pattern matching)
+Core Usage: Efficient string prefix queries, dictionary matching; AC automaton matches multiple patterns against a text in a single pass.
+Example:
+```cpp
+#include "trie_ac_automaton.h"
+using namespace algo_combo;
+Trie trie;
+trie.insert("hello");
+bool b1 = trie.search("hello");     // true
+bool b2 = trie.startsWith("hel");   // true
+
+ACAutomaton ac;
+ac.insert("he"); ac.insert("she"); ac.insert("his");
+ac.build();
+int matches = ac.query("ushers");   // total match count
+```
+Complexity: Trie insert/search O(L); AC build O(ΣL), query O(|text|).
+Notes: AC query returns total number of pattern occurrences (including overlapping matches); Trie nodes use unordered_map.

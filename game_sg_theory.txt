@@ -1,0 +1,41 @@
+【中文】
+算法连招：博弈论 + SG函数 + Nim游戏判断
+包含算法：有向图博弈SG函数计算 + Nim异或判断 + Sprague-Grundy定理
+核心用途：分析公平组合博弈(Impartial Game)的必胜/必败状态，多个子游戏复合时通过SG值异或判断胜负。
+使用示例：
+```cpp
+#include "game_sg_theory.h"
+using namespace algo_combo;
+// Nim游戏：3堆石子 [3,4,5]
+bool win = nimWin({3, 4, 5});               // true，先手必胜
+
+// 有向图博弈SG值
+vector<vector<int>> graph = {{1,2},{3},{3},{}};
+auto sg = computeAllSG(4, graph);            // SG值数组
+
+// Sprague-Grundy：多个子游戏
+bool sgwin = spragueGrundy({sg[0], sg[1]});  // 异或判断
+```
+复杂度：SG计算 O(V+E)；Nim O(n)；Sprague-Grundy O(k)。
+注意：graph 必须为有向无环图(DAG)；SG值从0开始 mex 计算；Nim游戏中 piles 为每堆石子数。
+
+【English】
+Algorithm Combo: Game Theory + SG Function + Nim Game
+Includes: Directed graph SG function + Nim XOR judgment + Sprague-Grundy theorem
+Core Usage: Analyze winning/losing positions in impartial combinatorial games; determine the outcome of composite games by XORing SG values.
+Example:
+```cpp
+#include "game_sg_theory.h"
+using namespace algo_combo;
+// Nim: 3 piles [3,4,5]
+bool win = nimWin({3, 4, 5});               // true, first player wins
+
+// SG on directed graph
+vector<vector<int>> graph = {{1,2},{3},{3},{}};
+auto sg = computeAllSG(4, graph);            // SG values
+
+// Sprague-Grundy: composite game
+bool sgwin = spragueGrundy({sg[0], sg[1]});  // XOR judgment
+```
+Complexity: SG O(V+E); Nim O(n); Sprague-Grundy O(k).
+Notes: graph must be a DAG; SG values computed via mex starting from 0; in Nim, piles are stone counts per heap.

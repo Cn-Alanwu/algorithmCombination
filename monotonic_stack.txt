@@ -1,0 +1,29 @@
+【中文】
+算法连招：单调栈 + 下一个更大/更小元素 + 最大矩形面积
+包含算法：单调栈 + 下一个更大元素 + 下一个更小元素 + 柱状图最大矩形
+核心用途：在 O(n) 时间内找到每个元素右侧第一个更大/更小的元素、计算柱状图中最大矩形面积。
+使用示例：
+```cpp
+#include "monotonic_stack.h"
+using namespace algo_combo;
+auto nge = nextGreaterElement({2,1,2,4,3});      // [3,2,3,-1,-1]
+auto nse = nextSmallerElement({2,1,2,4,3});      // [1,-1,1,4,-1]
+int area = largestRectangleArea({2,1,5,6,2,3});  // 10
+```
+复杂度：所有操作 O(n)，每个元素入栈/出栈各一次。
+注意：返回的是下标而非值，不存在则返回 -1；最大矩形面积使用哨兵 0 简化边界处理。
+
+【English】
+Algorithm Combo: Monotonic Stack + Next Greater/Smaller + Max Rectangle Area
+Includes: Monotonic stack + Next greater element + Next smaller element + Largest rectangle in histogram
+Core Usage: Find each element's next greater/smaller element to the right in O(n); compute the largest rectangle area in a histogram.
+Example:
+```cpp
+#include "monotonic_stack.h"
+using namespace algo_combo;
+auto nge = nextGreaterElement({2,1,2,4,3});      // [3,2,3,-1,-1]
+auto nse = nextSmallerElement({2,1,2,4,3});      // [1,-1,1,4,-1]
+int area = largestRectangleArea({2,1,5,6,2,3});  // 10
+```
+Complexity: All O(n); each element is pushed and popped at most once.
+Notes: Returns indices, not values; returns -1 if no such element exists; largestRectangleArea uses a sentinel 0 to simplify boundary handling.

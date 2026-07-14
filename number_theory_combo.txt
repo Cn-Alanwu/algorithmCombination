@@ -1,0 +1,41 @@
+【中文】
+算法连招：数论工具集 + 逆元 + 组合数取模
+包含算法：素数筛 + gcd/lcm + 快速幂取模 + 模逆元 + 阶乘逆元预处理 + Lucas定理
+核心用途：解决算法竞赛中常见的数论问题：筛素数、求最大公约数/最小公倍数、快速幂、组合数取模（含大 n 小 mod 的 Lucas 定理）。
+使用示例：
+```cpp
+#include "number_theory_combo.h"
+using namespace algo_combo;
+auto primes = sieve(100);                    // [2,3,5,7,...,97]
+long long g = gcd(12, 18);                   // 6
+long long l = lcm(12, 18);                   // 36
+long long p = modPow(2, 10, 1e9+7);          // 1024
+long long inv = modInv(3, 1e9+7);            // 逆元
+
+Combinatorics comb(1000, 1e9+7);
+long long c1 = comb.nCr(10, 3);              // C(10,3) mod 1e9+7
+long long c2 = nCrLucas(100, 50, 13);        // Lucas: C(100,50) mod 13
+```
+复杂度：筛 O(n log log n)；gcd O(log min(a,b))；快速幂 O(log b)；nCr预处理 O(n)，查询 O(1)；Lucas O(log_p n · p)。
+注意：modInv 仅当 mod 为质数时可用（费马小定理）；Combinatorics 需预分配足够大的 n；Lucas 适用于 mod 为小质数。
+
+【English】
+Algorithm Combo: Number Theory Toolkit + Modular Inverse + Combinatorics Modulo
+Includes: Prime sieve + gcd/lcm + modular exponentiation + modular inverse + factorial+inverse precomputation + Lucas theorem
+Core Usage: Solve common number theory problems in competitive programming: sieve primes, gcd/lcm, fast exponentiation, nCr modulo (including Lucas for large n, small mod).
+Example:
+```cpp
+#include "number_theory_combo.h"
+using namespace algo_combo;
+auto primes = sieve(100);                    // [2,3,5,7,...,97]
+long long g = gcd(12, 18);                   // 6
+long long l = lcm(12, 18);                   // 36
+long long p = modPow(2, 10, 1e9+7);          // 1024
+long long inv = modInv(3, 1e9+7);            // modular inverse
+
+Combinatorics comb(1000, 1e9+7);
+long long c1 = comb.nCr(10, 3);              // C(10,3) mod 1e9+7
+long long c2 = nCrLucas(100, 50, 13);        // Lucas: C(100,50) mod 13
+```
+Complexity: Sieve O(n log log n); gcd O(log min(a,b)); modPow O(log b); nCr precompute O(n), query O(1); Lucas O(log_p n · p).
+Notes: modInv works only when mod is prime (Fermat); Combinatorics needs large enough n; Lucas is for small prime mod.

@@ -1,0 +1,29 @@
+【中文】
+算法连招：BFS + 最短路（网格/无权图）+ 多源BFS + 0-1 BFS
+包含算法：网格BFS最短路 + 多源BFS + 0-1 BFS双端队列
+核心用途：无权图/网格图中求最短距离、多源同时扩散（如腐烂橘子问题）、边权仅为0或1的特殊最短路。
+使用示例：
+```cpp
+#include "bfs_shortest_path.h"
+using namespace algo_combo;
+int d = shortestPathGrid(grid, 0, 0, n-1, m-1);  // 网格最短路
+auto dists = multiSourceBFS(grid, {{0,0},{0,2}});  // 多源BFS
+auto z = zeroOneBFS(N, adj, 0);                     // 0-1 BFS
+```
+复杂度：BFS O(V+E)，0-1 BFS O(V+E)，多源BFS O(V+E)。
+注意：0-1 BFS 依赖双端队列，边权只能是 0 或 1；网格中 0 表示可通行。
+
+【English】
+Algorithm Combo: BFS + Shortest Path (Grid/Unweighted Graph) + Multi-source BFS + 0-1 BFS
+Includes: Grid BFS shortest path + Multi-source BFS + 0-1 BFS with deque
+Core Usage: Shortest distance on unweighted graphs/grids, simultaneous multi-source spread (e.g., rotting oranges), shortest path with edge weights 0 or 1 only.
+Example:
+```cpp
+#include "bfs_shortest_path.h"
+using namespace algo_combo;
+int d = shortestPathGrid(grid, 0, 0, n-1, m-1);  // grid shortest path
+auto dists = multiSourceBFS(grid, {{0,0},{0,2}}); // multi-source BFS
+auto z = zeroOneBFS(N, adj, 0);                    // 0-1 BFS
+```
+Complexity: BFS O(V+E), 0-1 BFS O(V+E), multi-source BFS O(V+E).
+Notes: 0-1 BFS requires a deque and edge weights must be 0 or 1; grid cells with value 0 are traversable.

@@ -1,0 +1,31 @@
+【中文】
+算法连招：KMP + 扩展KMP(Z函数) + 字符串周期
+包含算法：KMP（LPS数组+匹配） + Z函数（扩展KMP） + 最小周期
+核心用途：高效单模式字符串匹配、计算字符串每个后缀与自身的最长公共前缀(Z值)、求字符串最小循环周期。
+使用示例：
+```cpp
+#include "kmp_string_match.h"
+using namespace algo_combo;
+auto pos = kmpSearch("ababcababa", "aba");     // [0,5]
+auto lps = computeLPS("ababaca");               // LPS数组
+auto z = zFunction("aabcaabxaa");               // Z数组
+int p = minPeriod("ababab");                    // 2
+```
+复杂度：KMP O(n+m)；Z函数 O(n)；最小周期 O(n)。全部为线性时间。
+注意：kmpSearch 返回所有匹配的起始位置（0-indexed）；minPeriod 利用 LPS 数组 n - lps[n-1] 计算最小周期。
+
+【English】
+Algorithm Combo: KMP + Z-Function (Extended KMP) + String Period
+Includes: KMP (LPS array + matching) + Z-function (extended KMP) + Minimum period
+Core Usage: Efficient single-pattern string matching, compute longest common prefix of each suffix with the string (Z-values), find minimum repeating period of a string.
+Example:
+```cpp
+#include "kmp_string_match.h"
+using namespace algo_combo;
+auto pos = kmpSearch("ababcababa", "aba");     // [0,5]
+auto lps = computeLPS("ababaca");               // LPS array
+auto z = zFunction("aabcaabxaa");               // Z array
+int p = minPeriod("ababab");                    // 2
+```
+Complexity: KMP O(n+m); Z-function O(n); minPeriod O(n). All linear time.
+Notes: kmpSearch returns all match start positions (0-indexed); minPeriod uses LPS: n - lps[n-1].

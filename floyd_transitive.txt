@@ -1,0 +1,37 @@
+【中文】
+算法连招：Floyd-Warshall + 传递闭包 + 最小环
+包含算法：Floyd全源最短路 + 传递闭包（Bitset优化） + 无向图最小环
+核心用途：计算任意两点间最短路、判断有向图的可达性、求无向图中权值和最小的环。
+使用示例：
+```cpp
+#include "floyd_transitive.h"
+using namespace algo_combo;
+vector<vector<long long>> adj = {{0,3,INF},{3,0,1},{INF,1,0}};
+auto dist = floydWarshall(3, adj);             // 全源最短路
+long long mc = minCycle(3, adj);                // 最小环
+
+bitset<512> bs; // 传递闭包需要 bitset<512> 邻接矩阵
+vector<bitset<512>> adj_bs = {bs, bs, bs};
+auto reach = transitiveClosure(3, adj_bs);      // 可达性矩阵
+```
+复杂度：Floyd O(V³)；传递闭包（Bitset优化）O(V³/64)；最小环 O(V³)。
+注意：INF 默认为 LLONG_MAX/2 防止溢出；传递闭包使用定长 bitset<512>（可修改模板参数扩展）。
+
+【English】
+Algorithm Combo: Floyd-Warshall + Transitive Closure + Minimum Cycle
+Includes: Floyd-Warshall all-pairs shortest path + Transitive closure (bitset optimized) + Minimum cycle in undirected graph
+Core Usage: Compute all-pairs shortest distances, determine reachability in directed graphs, find the cycle with minimum total edge weight in undirected graphs.
+Example:
+```cpp
+#include "floyd_transitive.h"
+using namespace algo_combo;
+vector<vector<long long>> adj = {{0,3,INF},{3,0,1},{INF,1,0}};
+auto dist = floydWarshall(3, adj);             // all-pairs shortest
+long long mc = minCycle(3, adj);                // minimum cycle
+
+bitset<512> bs;
+vector<bitset<512>> adj_bs = {bs, bs, bs};
+auto reach = transitiveClosure(3, adj_bs);      // reachability matrix
+```
+Complexity: Floyd O(V³); transitive closure (bitset) O(V³/64); min cycle O(V³).
+Notes: INF defaults to LLONG_MAX/2 to prevent overflow; transitive closure uses fixed bitset<512> (template parameter can be adjusted).

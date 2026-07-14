@@ -1,0 +1,37 @@
+【中文】
+算法连招：莫队算法 + 离线区间查询（基础莫队、带修莫队）
+包含算法：基础莫队 + 带修莫队（Mo's algorithm with updates）
+核心用途：在 O(n√q) 时间内处理大量离线的区间查询（如区间众数、区间不同元素个数），带修莫队支持边修改边查询。
+使用示例：
+```cpp
+#include "mo_offline_query.h"
+using namespace algo_combo;
+// 基础莫队
+auto add = [&](int pos) { /* O(1) 加入元素 */ };
+auto remove = [&](int pos) { /* O(1) 移除元素 */ };
+auto get = [&]() -> long long { /* 返回当前答案 */ return 0; };
+auto ans = moAlgorithm(n, queries, add, remove, get);
+// 带修莫队
+ans = moWithUpdate(n, queries2, updates, add, remove, apply, get);
+```
+复杂度：基础莫队 O((n+q)√n)；带修莫队 O(n^(5/3) + q·n^(2/3))。
+注意：排序使用奇偶块优化；带修莫队块大小为 n^(2/3)；add/remove 必须是 O(1) 操作。
+
+【English】
+Algorithm Combo: Mo's Algorithm + Offline Range Queries (Basic Mo, Mo with Updates)
+Includes: Basic Mo's algorithm + Mo's algorithm with updates
+Core Usage: Process large numbers of offline range queries in O(n√q) (e.g., range mode, distinct elements); Mo with updates supports interleaved modifications.
+Example:
+```cpp
+#include "mo_offline_query.h"
+using namespace algo_combo;
+// Basic Mo
+auto add = [&](int pos) { /* O(1) add */ };
+auto remove = [&](int pos) { /* O(1) remove */ };
+auto get = [&]() -> long long { return 0; };
+auto ans = moAlgorithm(n, queries, add, remove, get);
+// Mo with updates
+ans = moWithUpdate(n, queries2, updates, add, remove, apply, get);
+```
+Complexity: Basic Mo O((n+q)√n); Mo with updates O(n^(5/3) + q·n^(2/3)).
+Notes: Uses odd-even block sorting optimization; Mo with updates block size is n^(2/3); add/remove must be O(1).

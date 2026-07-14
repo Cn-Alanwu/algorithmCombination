@@ -1,0 +1,31 @@
+【中文】
+算法连招：快速幂 + 矩阵快速幂 + 斐波那契/递推加速
+包含算法：快速幂取模 + 矩阵乘法 + 矩阵快速幂 + 斐波那契（矩阵加速）
+核心用途：快速计算 a^b mod m、矩阵幂运算加速线性递推（如斐波那契 O(log n)）。
+使用示例：
+```cpp
+#include "fast_pow_matrix.h"
+using namespace algo_combo;
+long long p = fastPow(2, 10, 1000000007);           // 1024
+long long fib = fibonacci(50, 1000000007);            // 第50项
+Matrix<long long> m({{1,2},{3,4}});
+auto m2 = matrixFastPow(m, 5, 1000000007);            // m^5
+```
+复杂度：快速幂 O(log b)；矩阵快速幂 O(k³ log n)；斐波那契 O(log n)。
+注意：mod 默认为 1e9+7；矩阵乘法未取模，需要配合 % mod 使用；底层使用 long long。
+
+【English】
+Algorithm Combo: Fast Power + Matrix Fast Power + Fibonacci / Recurrence Acceleration
+Includes: Fast modular exponentiation + Matrix multiplication + Matrix fast power + Fibonacci (matrix acceleration)
+Core Usage: Quickly compute a^b mod m, accelerate linear recurrences via matrix exponentiation (e.g., Fibonacci in O(log n)).
+Example:
+```cpp
+#include "fast_pow_matrix.h"
+using namespace algo_combo;
+long long p = fastPow(2, 10, 1000000007);           // 1024
+long long fib = fibonacci(50, 1000000007);            // 50th term
+Matrix<long long> m({{1,2},{3,4}});
+auto m2 = matrixFastPow(m, 5, 1000000007);            // m^5
+```
+Complexity: Fast pow O(log b); matrix fast pow O(k³ log n); Fibonacci O(log n).
+Notes: Default mod is 1e9+7; matrix multiplication does not apply mod internally — use % mod afterwards; uses long long throughout.

@@ -1,0 +1,31 @@
+【中文】
+算法连招：DFS回溯 + 全排列 + 组合计数
+包含算法：DFS回溯 + 全排列（去重） + next_permutation + C(n,k)组合枚举
+核心用途：生成集合的所有排列（含重复元素去重）、枚举组合子集、排列组合类的暴力搜索问题。
+使用示例：
+```cpp
+#include "dfs_permutation_combo.h"
+using namespace algo_combo;
+auto perms = permuteUnique({1, 1, 2});   // 3个不重复排列
+auto combs = combinations(5, 3);          // C(5,3) = 10 种组合
+vector<int> arr = {1, 2, 3};
+nextPermutation(arr);                     // {1, 3, 2}
+```
+复杂度：全排列 O(n!)，组合枚举 O(C(n,k))，next_permutation O(n)。
+注意：permuteUnique 会先排序原数组；combinations 返回的是索引组合 [0, n)。
+
+【English】
+Algorithm Combo: DFS Backtracking + Permutations + Combinatorics
+Includes: DFS backtracking + Unique permutations + next_permutation + C(n,k) combinations
+Core Usage: Generate all permutations (with dedup for repeated elements), enumerate combinations, brute-force combinatorial search problems.
+Example:
+```cpp
+#include "dfs_permutation_combo.h"
+using namespace algo_combo;
+auto perms = permuteUnique({1, 1, 2});   // 3 unique permutations
+auto combs = combinations(5, 3);          // C(5,3) = 10 combinations
+vector<int> arr = {1, 2, 3};
+nextPermutation(arr);                     // {1, 3, 2}
+```
+Complexity: Permutations O(n!), combinations O(C(n,k)), next_permutation O(n).
+Notes: permuteUnique sorts the array first; combinations returns index-based combinations from [0, n).

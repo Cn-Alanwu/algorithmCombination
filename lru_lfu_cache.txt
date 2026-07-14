@@ -1,0 +1,43 @@
+【中文】
+算法连招：LRU/LFU缓存 + 哈希链表/频率桶
+包含算法：LRU（list+unordered_map） + LFU（频率桶+双向链表）
+核心用途：实现 O(1) 时间复杂度的 LRU（最近最少使用）和 LFU（最不经常使用）缓存淘汰策略。
+使用示例：
+```cpp
+#include "lru_lfu_cache.h"
+using namespace algo_combo;
+LRUCache lru(2);
+lru.put(1, 1); lru.put(2, 2);
+int v1 = lru.get(1);    // 1
+lru.put(3, 3);           // 淘汰 key=2
+int v2 = lru.get(2);    // -1
+
+LFUCache lfu(2);
+lfu.put(1, 1); lfu.put(2, 2);
+int v3 = lfu.get(1);    // 1
+lfu.put(3, 3);           // 淘汰 minFreq 中最久未用的
+```
+复杂度：get/put 均为 O(1)。
+注意：LRU 使用 list::splice 实现 O(1) 移动到链表头；LFU 维护 minFreq 变量 + freqMap 实现 O(1) 淘汰。
+
+【English】
+Algorithm Combo: LRU / LFU Cache + Hash Linked List / Frequency Buckets
+Includes: LRU (list + unordered_map) + LFU (frequency buckets + doubly linked list)
+Core Usage: Implement O(1) LRU (Least Recently Used) and LFU (Least Frequently Used) cache eviction policies.
+Example:
+```cpp
+#include "lru_lfu_cache.h"
+using namespace algo_combo;
+LRUCache lru(2);
+lru.put(1, 1); lru.put(2, 2);
+int v1 = lru.get(1);    // 1
+lru.put(3, 3);           // evicts key=2
+int v2 = lru.get(2);    // -1
+
+LFUCache lfu(2);
+lfu.put(1, 1); lfu.put(2, 2);
+int v3 = lfu.get(1);    // 1
+lfu.put(3, 3);           // evicts LFU item (tie-break: LRU within same freq)
+```
+Complexity: get/put both O(1).
+Notes: LRU uses list::splice for O(1) move-to-front; LFU maintains minFreq + freqMap for O(1) eviction.
