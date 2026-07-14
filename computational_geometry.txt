@@ -1,0 +1,26 @@
+【中文】
+算法连招：计算几何工具集
+包含：Point 结构体（+ - * / 点积叉积极角旋转距离）、convexHull 凸包（Andrew单调链）、polygonArea 多边形面积、pointInPolygon 点在多边形内（射线法）、halfplaneIntersection 半平面交、closestPair 最近点对（分治）
+用途：二维计算几何竞赛模板集，覆盖凸包/面积/点定位/半平面交/最近点对五大核心问题
+使用示例（核心代码片段）：
+  vector<Point> pts = {{0,0},{2,0},{1,1},{2,2},{0,2}};
+  auto hull = convexHull(pts);               // 凸包顶点
+  double area = polygonArea(hull);            // 多边形面积
+  bool inside = pointInPolygon(hull, {1,1});  // 点是否在内部
+
+  // 最近点对
+  double d = closestPair(pts);
+复杂度：凸包 O(n log n)，半平面交 O(n log n)，最近点对 O(n log²n)，其他 O(n)
+
+【English】
+Algorithm Combo: Computational Geometry Toolkit
+Includes: Point struct (+ - * / dot cross angle rotate distance), convexHull (Andrew monotone chain), polygonArea, pointInPolygon (ray casting), halfplaneIntersection, closestPair (divide & conquer)
+Usage: 2D geometry contest template covering convex hull, area, point location, half-plane, closest pair
+Example:
+  vector<Point> pts = {{0,0},{2,0},{1,1},{2,2},{0,2}};
+  auto hull = convexHull(pts);
+  double area = polygonArea(hull);
+  bool inside = pointInPolygon(hull, {1,1});
+
+  double d = closestPair(pts);
+Complexity: Convex hull O(n log n), half-plane O(n log n), closest pair O(n log²n), others O(n)

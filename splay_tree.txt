@@ -1,0 +1,27 @@
+【中文】
+算法连招：Splay Tree（伸展树）
+包含：insert(x) 插入、erase(x) 删除、kth(k) 第k小、rank(x) 排名、predecessor(x) 前驱、successor(x) 后继、reverseRange(l,r) 区间翻转、split(k) 分裂、merge(r2) 合并
+用途：动态平衡二叉搜索树，支持区间翻转操作，可用于 Link-Cut Tree 辅助树、文本编辑器、序列维护等问题
+使用示例（核心代码片段）：
+  SplayTree<100000> st;
+  st.insert(5); st.insert(3); st.insert(8);
+  int k = st.kth(2);          // 第2小
+  int r = st.rank(5);         // 5的排名
+  st.reverseRange(1, 3);     // 翻转区间[1,3]
+  int r2 = st.split(3);       // 分裂为 [1..3] 和 [4..n]
+  st.merge(r2);               // 合并回来
+复杂度：均摊 O(log n) 每次操作
+
+【English】
+Algorithm Combo: Splay Tree
+Includes: insert(x), erase(x), kth(k), rank(x), predecessor(x), successor(x), reverseRange(l,r), split(k), merge(r2)
+Usage: Self-adjusting BST with range-reversal support; used in LCT, text editors, sequence maintenance
+Example:
+  SplayTree<100000> st;
+  st.insert(5); st.insert(3); st.insert(8);
+  int k = st.kth(2);          // 2nd smallest
+  int r = st.rank(5);         // rank of 5
+  st.reverseRange(1, 3);     // reverse range [1,3]
+  int r2 = st.split(3);       // split into [1..3] and [4..n]
+  st.merge(r2);               // merge back
+Complexity: Amortized O(log n) per operation

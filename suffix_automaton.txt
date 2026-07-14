@@ -1,0 +1,23 @@
+【中文】
+算法连招：Suffix Automaton（后缀自动机）
+包含：extend(c) 逐字符扩展、distinctSubstrings() 不同子串个数、longestCommonSubstring(t) LCS、kthSubstring(k) 第k小子串、endposSizes() 拓扑序
+用途：字符串处理大杀器，单串所有子串用 O(n) 状态表示，支持子串计数、LCS、字典序第k小子串等经典问题
+使用示例（核心代码片段）：
+  SuffixAutomaton sam;
+  sam.build("ababa");
+  long long dis = sam.distinctSubstrings();  // 不同子串数
+  int lcs = sam.longestCommonSubstring("baba"); // LCS长度
+  string kth = sam.kthSubstring(3);           // 第3小子串
+复杂度：构造 O(n·Σ)，每次扩展均摊 O(1)；kth 子串 O(|Σ|·n)
+
+【English】
+Algorithm Combo: Suffix Automaton (SAM)
+Includes: extend(c), distinctSubstrings(), longestCommonSubstring(t), kthSubstring(k), endposSizes() topo order
+Usage: Represents all substrings of a string with O(n) states; substrings count, LCS, kth lexicographic substring
+Example:
+  SuffixAutomaton sam;
+  sam.build("ababa");
+  long long dis = sam.distinctSubstrings();
+  int lcs = sam.longestCommonSubstring("baba");
+  string kth = sam.kthSubstring(3);
+Complexity: Build O(n·|Σ|), amortized O(1) per extend; kth substring O(|Σ|·n)

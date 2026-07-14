@@ -1,0 +1,30 @@
+【中文】
+算法连招：状压 DP 工具集（TSP + 集合覆盖 + 子集枚举）
+包含：tsp 旅行商最短Hamilton路径（O(n²·2ⁿ)）、minSetCover 集合覆盖最小代价、subsetEnum 子集枚举工具函数
+用途：小规模（n≤20）指数级DP问题的通用模板，排列/覆盖/分配类问题快速实现
+使用示例（核心代码片段）：
+  // TSP
+  vector<vector<long long>> dist = {{0,10,15},{10,0,20},{15,20,0}};
+  long long ans = tsp(dist);
+
+  // 集合覆盖
+  long long cost = minSetCover(3, {5,3,2}, {0b001, 0b011, 0b110});
+
+  // 子集枚举
+  subsetEnum(0b1101, [](int sub, int mask) {
+      // sub = 所有非空真子集
+  });
+复杂度：TSP O(n²·2ⁿ)，集合覆盖 O(K·2ᴹ)，子集枚举 O(3ⁿ) 遍历所有子集的子集
+
+【English】
+Algorithm Combo: Bitmask DP Toolkit (TSP + Set Cover + Subset Enum)
+Includes: tsp (shortest Hamiltonian path), minSetCover, subsetEnum utility
+Usage: Universal template for exponential DP with small n (≤20); permutations, covering, assignment
+Example:
+  vector<vector<long long>> dist = {{0,10,15},{10,0,20},{15,20,0}};
+  long long ans = tsp(dist);
+
+  long long cost = minSetCover(3, {5,3,2}, {0b001, 0b011, 0b110});
+
+  subsetEnum(0b1101, [](int sub, int mask) { /* sub = proper subsets */ });
+Complexity: TSP O(n²·2ⁿ), Set Cover O(K·2ᴹ), subset enumeration O(3ⁿ)

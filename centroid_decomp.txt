@@ -1,0 +1,23 @@
+【中文】
+算法连招：点分治（Centroid Decomposition）
+包含：build 构建点分树并分治递归、countPaths(u,k) 统计树中经过重心u且长度≤k的路径数（排序+双指针）
+用途：树上路径统计问题的通用分治框架，将 O(n²) 路径枚举优化至 O(n log²n)；适用于路径长度、路径边权和等计数问题
+使用示例（核心代码片段）：
+  CentroidDecomp cd(5);
+  cd.addEdge(1,2,3); cd.addEdge(1,3,2); cd.addEdge(2,4,1); cd.addEdge(2,5,4);
+  cd.build(1, [](int cen) { /* 分治处理 */ });
+  cd.removed.assign(cd.n + 1, 0);
+  long long cnt = cd.countPaths(1, 5);  // 长度≤5的路径数
+复杂度：点分树深度 O(log n)，countPaths 每次 O(sz log sz)，总 O(n log²n)
+
+【English】
+Algorithm Combo: Centroid Decomposition
+Includes: build (centroid tree + recursive decomposition), countPaths(u,k) (paths ≤ k through centroid, sort+two-pointer)
+Usage: General divide-and-conquer framework for tree path counting; optimizes O(n²) to O(n log²n)
+Example:
+  CentroidDecomp cd(5);
+  cd.addEdge(1,2,3); cd.addEdge(1,3,2); cd.addEdge(2,4,1); cd.addEdge(2,5,4);
+  cd.build(1, [](int cen) { /* process centroid */ });
+  cd.removed.assign(cd.n + 1, 0);
+  long long cnt = cd.countPaths(1, 5);
+Complexity: Centroid tree depth O(log n), countPaths O(sz log sz), total O(n log²n)

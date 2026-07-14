@@ -1,0 +1,28 @@
+【中文】
+算法连招：Dinic 最大流 + 二分图匹配
+包含：addEdge(u,v,cap) 建图、maxFlow(s,t) 最大流（BFS分层+DFS多路增广+current弧优化）、minCut(s) 最小割源点侧可达集、bipartiteMatch 二分图最大匹配
+用途：网络流基础，最大流/最小割、二分图匹配、点覆盖等均可规约至此
+使用示例（核心代码片段）：
+  Dinic d(6);
+  d.addEdge(0,1,10); d.addEdge(0,2,5); d.addEdge(1,3,5);
+  d.addEdge(2,3,10); d.addEdge(1,4,5); d.addEdge(2,5,10);
+  long long flow = d.maxFlow(0, 3);
+  auto cut = d.minCut(0);
+
+  // 二分图匹配
+  auto [matchCnt, scheme] = Dinic::bipartiteMatch(3, 3, {{0,0},{0,1},{1,1},{2,2}});
+复杂度：最坏 O(V²·E)，随机图接近 O(E√V)；二分图匹配 O(E√V)
+
+【English】
+Algorithm Combo: Dinic Max Flow + Bipartite Matching
+Includes: addEdge, maxFlow (BFS+DFS+current arc), minCut reachable set, bipartiteMatch
+Usage: Max flow / min cut, bipartite matching, vertex cover, all reducible to max flow
+Example:
+  Dinic d(6);
+  d.addEdge(0,1,10); d.addEdge(0,2,5); d.addEdge(1,3,5);
+  d.addEdge(2,3,10); d.addEdge(1,4,5); d.addEdge(2,5,10);
+  long long flow = d.maxFlow(0, 3);
+  auto cut = d.minCut(0);
+
+  auto [matchCnt, scheme] = Dinic::bipartiteMatch(3, 3, {{0,0},{0,1},{1,1},{2,2}});
+Complexity: Worst O(V²·E), near O(E√V) on random; bipartite matching O(E√V)

@@ -1,0 +1,28 @@
+【中文】
+算法连招：Manacher + 回文树（Eertree）
+包含：manacher() 返回每个位置最长回文半径数组、PalindromicTree 类（add(c)逐字符添加、count()统计每种回文出现次数、distinctCount()不同回文子串数）
+用途：回文相关问题全解——Manacher O(n) 求所有回文半径；PalindromicTree 在线维护所有本质不同回文子串及其出现次数
+使用示例（核心代码片段）：
+  string s = "ababa";
+  auto radii = manacher(s);
+  // radii[i] = 以i为中心的最长回文半径（含#占位符）
+
+  PalindromicTree pt;
+  for (char c : s) pt.add(c);
+  pt.count();
+  int distinct = pt.distinctCount();  // 本质不同回文数
+复杂度：Manacher O(n)，PalindromicTree 每次 add 均摊 O(|Σ|)，总 O(n·|Σ|)
+
+【English】
+Algorithm Combo: Manacher + Palindromic Tree (Eertree)
+Includes: manacher() (radii array), PalindromicTree (add per char, count occurrences, distinctCount)
+Usage: Complete solution for palindrome problems — Manacher O(n) radii; PalindromicTree online distinct palindromes
+Example:
+  string s = "ababa";
+  auto radii = manacher(s);
+
+  PalindromicTree pt;
+  for (char c : s) pt.add(c);
+  pt.count();
+  int distinct = pt.distinctCount();
+Complexity: Manacher O(n), PalindromicTree amortized O(|Σ|) per add, total O(n·|Σ|)

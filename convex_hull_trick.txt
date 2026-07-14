@@ -1,0 +1,27 @@
+【中文】
+算法连招：Convex Hull Trick + Li Chao 线段树
+包含：ConvexHullTrickMin 类（addLine插入斜率递减直线、query查询最小值）、LiChaoTree 类（addLine插入任意直线、queryMin查询区间最小值）
+用途：斜率优化DP的核心数据结构，将 O(n²) DP 优化至 O(n log n)；Li Chao树处理非单调斜率场景
+使用示例（核心代码片段）：
+  ConvexHullTrickMin<long long> cht;
+  cht.addLine(2, 1); cht.addLine(1, 3);  // 斜率递减
+  long long minV = cht.query(5);          // min(2*5+1, 1*5+3)
+
+  LiChaoTree<long long> lct(-100, 100);
+  lct.addLine(2, 1); lct.addLine(-3, 10);
+  long long minV2 = lct.queryMin(5);
+复杂度：CHT 均摊 O(1) 插入/查询（单调）；Li Chao O(log C) 每次操作（C 为值域范围）
+
+【English】
+Algorithm Combo: Convex Hull Trick + Li Chao Segment Tree
+Includes: ConvexHullTrickMin (addLine with decreasing slopes, query min), LiChaoTree (addLine arbitrary, queryMin)
+Usage: Core data structure for slope-optimization DP; Li Chao tree handles non-monotonic slopes
+Example:
+  ConvexHullTrickMin<long long> cht;
+  cht.addLine(2, 1); cht.addLine(1, 3);
+  long long minV = cht.query(5);
+
+  LiChaoTree<long long> lct(-100, 100);
+  lct.addLine(2, 1); lct.addLine(-3, 10);
+  long long minV2 = lct.queryMin(5);
+Complexity: CHT amortized O(1) per op (monotonic); Li Chao O(log C) per op (C = value range)

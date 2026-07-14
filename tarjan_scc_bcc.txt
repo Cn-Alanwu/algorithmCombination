@@ -1,0 +1,27 @@
+【中文】
+算法连招：Tarjan 全家桶（SCC + 割点 + 桥 + 点双 + 边双）
+包含：findSCC() 强连通分量+buildDAG缩点、findCutAndBridge() 割点+桥、findBCCVertex() 点双连通分量、findBCCEdge() 边双连通分量
+用途：有向图/无向图的连通性分析全家桶，竞赛和图论问题的核心预处理步骤
+使用示例（核心代码片段）：
+  Tarjan tj(6);
+  tj.addEdge(1,2); tj.addEdge(2,3); tj.addEdge(3,1); // SCC环
+  tj.addEdge(3,4); tj.addEdge(4,5); tj.addEdge(5,4);
+  tj.findSCC();
+  auto dag = tj.buildDAG();           // 缩点后DAG
+  // 无向图：割点和桥
+  tj.findCutAndBridge();
+  // articulation 和 bridges 即为结果
+复杂度：所有算法均为 O(V+E) 单次 DFS
+
+【English】
+Algorithm Combo: Tarjan Full Suite (SCC + Articulation + Bridge + BCC-Vertex + BCC-Edge)
+Includes: findSCC + buildDAG condensation, findCutAndBridge, findBCCVertex, findBCCEdge
+Usage: Comprehensive graph connectivity analysis; critical preprocessing for contests/graph problems
+Example:
+  Tarjan tj(6);
+  tj.addEdge(1,2); tj.addEdge(2,3); tj.addEdge(3,1);
+  tj.addEdge(3,4); tj.addEdge(4,5); tj.addEdge(5,4);
+  tj.findSCC();
+  auto dag = tj.buildDAG();
+  tj.findCutAndBridge(); // articulation points & bridges
+Complexity: All O(V+E) with single DFS pass each
